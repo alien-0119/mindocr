@@ -9,10 +9,9 @@
  - [推理相关问题](#q8)
  - [DBNet训练速率不及预期](#q9)
  - [libgomp-d22c30c5.so.1.0.0 相关错误](#q10)
- - [当在lmdb dataset上训练abinet报数据管道错误](#q11)
- - [当在synthtext数据集上训练dbnet报运行时错误](#q12)
- - [安装seqeval相关错误](#q13)
- - [安装lanms相关错误](#q14)
+ - [当在synthtext数据集上训练dbnet报运行时错误](#q11)
+ - [安装seqeval相关错误](#q12)
+ - [安装lanms相关错误](#q13)
 
 ### <span id="q1">Q1 未定义符号</span>
 
@@ -756,57 +755,8 @@ ImportError: /root/mindocr_env/lib/python3.8/site-packages/sklearn/__check_build
    export LD_PRELOAD=/root/mindocr_env/lib/python3.8/site-packages/scikit_learn.libs/libgomp-d22c30c5.so.1.0.0:$LD_PRELOAD
    ```
 
-### <span id="q11">Q11 当在lmdb dataset上训练abinet报数据管道错误</span>
-当在lmdb dataset上训练abinet报以下数据管道错误
-```bash
-mindocr.data.rec_lmdb_dataset WARNING - Error occurred during preprocess.
- Exception thrown from dataset pipeline. Refer to 'Dataset Pipeline Error Message'.
 
-------------------------------------------------------------------
-- Dataset Pipeline Error Message:
-------------------------------------------------------------------
-[ERROR] No cast for the specified DataType was found.
-
-------------------------------------------------------------------
-- C++ Call Stack: (For framework developers)
-------------------------------------------------------------------
-mindspore/ccsrc/minddata/dataset/kernels/py_func_op.cc(143).
-```
-可以尝试用如下步骤修复：
-
- - 找到mindspore的包路径
- - 打开文件: `mindspore/dataset/transforms/transform.py`
- - 跳转到93行，可以得到如下内容:
-  ```bash
-  93        if key in EXECUTORS_LIST:
-  94           # get the executor by process id and thread id
-  95            executor = EXECUTORS_LIST[key]
-  96            # remove the old transform which in executor and update the new transform
-  97            executor.UpdateOperation(self.parse())
-  98        else:
-  99            # create a new executor by process id and thread_id
-  100           executor = cde.Execute(self.parse())
-  101           # add the executor the global EXECUTORS_LIST
-  102           EXECUTORS_LIST[key] = executor
-  ```
-
- - 使用`executor = cde.Execute(self.parse())`替换97行, 得到如下内容:
-  ```bash
-  93        if key in EXECUTORS_LIST:
-  94            # get the executor by process id and thread id
-  95            executor = EXECUTORS_LIST[key]
-  96            # remove the old transform which in executor and update the new transform
-  97            executor = cde.Execute(self.parse())
-  98        else:
-  99            # create a new executor by process id and thread_id
-  100           executor = cde.Execute(self.parse())
-  101           # add the executor the global EXECUTORS_LIST
-  102           EXECUTORS_LIST[key] = executor
-  ```
-
-  - 保存后再次尝试训练即可
-
-### <span id="q12">Q12 当在synthtext数据集上训练dbnet报运行时错误</span>
+### <span id="q11">Q11 当在synthtext数据集上训练dbnet报运行时错误</span>
 当在synthtext数据集上训练dbnet报以下数据管道错误
 ```bash
 Traceback (most recent call last):
@@ -819,7 +769,7 @@ RuntimeError: Run task for graph:kernel_graph_1 error! The details reger to 'Asc
 请尝试将CANN更新到7.1。
 
 
-### <span id="q13">Q13 安装seqeval相关错误</span>
+### <span id="q12">Q12 安装seqeval相关错误</span>
 当运行`pip install -r requirements.txt`时，报以下错误
 ```bash
 Collecting seqeval>=1.2.2 (from -r requirements.txt (line 19))
@@ -897,7 +847,7 @@ note: This is an issue with the package mentioned above, not pip.
  - 安装`seqeval`：`pip3 install seqeval -i https://pypi.tuna.tsinghua.edu.cn/simple`
 
 
-### <span id="q14">Q14 安装lanms相关错误</span>
+### <span id="q13">Q13 安装lanms相关错误</span>
 当安装lanms时，报
 ```bash
 ImportError: Python version mismatch: module was compiled for version 3.8, while the interpreter is running version 3.7.

@@ -1,10 +1,4 @@
 data_converte_static_model_from_download_mindir = {
-    "abinet": {
-        "mindir_url": "None",
-        "mindir_name": "None",
-        "data_shape": "x:[96,3,32,128]",
-        "infer_shape_list": ["96,3,32,128"],
-    },
     "master_resnet31": {
         "mindir_url": "https://download-mindspore.osinfra.cn/toolkits/mindocr/master/"
         + "master_resnet31_ascend-e7bfbc97-b724ed55.mindir",
@@ -156,11 +150,6 @@ data_converte_static_model_from_download_mindir = {
 
 
 data_converte_static_model_from_exported_mindir = {
-    "abinet": {
-        "data_shape": "args0:[96,3,32,128]",
-        "mindir_name": "abinet.mindir",
-        "infer_shape_list": ["96,3,32,128"],
-    },
     "master_resnet31": {"data_shape": "args0:[1,3,48,160]", "mindir_name": "master_resnet31.mindir"},
     "cls_mobilenet_v3_small_100_model": {
         "data_shape": "args0:[1,3,48,192]",
@@ -271,11 +260,6 @@ data_converte_static_model_from_exported_mindir = {
 
 
 data_converte_dynamic_model_from_exported_mindir = {
-    "abinet": {
-        "data_shape": "args0:[96,3,32,-1]",
-        "mindir_name": "abinet.mindir",
-        "infer_shape_list": ["96,3,32,128", "96,3,32,144"],
-    },
     "master_resnet31": {
         "data_shape": "args0:[-1,3,-1,-1]",
         "mindir_name": "master_resnet31.mindir",
@@ -390,7 +374,6 @@ data_converte_dynamic_model_from_exported_mindir = {
 
 
 data_export_static_model = {
-    "abinet": {"model_name": "abinet", "data_shape_h_w": [32, 128]},
     "master_resnet31": {"model_name": "master_resnet31", "data_shape_h_w": [32, 100]},
     "cls_mobilenet_v3_small_100_model": {"model_name": "cls_mobilenet_v3_small_100_model", "data_shape_h_w": [48, 192]},
     "crnn_resnet34": {"model_name": "crnn_resnet34", "data_shape_h_w": [32, 100]},
@@ -417,7 +400,6 @@ data_export_static_model = {
 
 
 data_export_dynamic_model = {
-    "abinet": {"model_name": "abinet", "model_type": "rec"},
     "master_resnet31": {"model_name": "master_resnet31", "model_type": "rec"},
     "cls_mobilenet_v3_small_100_model": {"model_name": "cls_mobilenet_v3_small_100_model", "model_type": "cls"},
     "crnn_resnet34": {"model_name": "crnn_resnet34", "model_type": "rec"},

@@ -1,4 +1,3 @@
-from .abinet_loss import ABINetLoss
 from .cls_loss import CrossEntropySmooth
 from .det_loss import DBLoss, EASTLoss, PSEDiceLoss
 from .kie_loss import VQAReTokenLayoutLMLoss, VQASerTokenLayoutLMLoss
@@ -16,7 +15,6 @@ supported_losses = [
     "PSEDiceLoss",
     "EASTLoss",
     "CrossEntropySmooth",
-    "ABINetLoss",
     "SARLoss",
     "VisionLANLoss",
     "VQAReTokenLayoutLMLoss",

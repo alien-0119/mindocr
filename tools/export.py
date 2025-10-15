@@ -68,21 +68,6 @@ def common_exporter(save_dir, name, net, data_shape, is_dynamic_shape, model_typ
     )
 
 
-def abinet_exporter(save_dir, name, net, data_shape, is_dynamic_shape):
-    if is_dynamic_shape:
-        x = ms.Tensor(shape=[96, 3, 32, None], dtype=ms.float32)
-    else:
-        h, w = data_shape
-        bs, c = 96, 3
-        x = ms.Tensor(np.ones([bs, c, h, w]), dtype=ms.float32)
-    output_path = os.path.join(save_dir, name) + ".mindir"
-    ms.export(net, x, file_name=output_path, file_format="MINDIR")
-    logger.info(
-        f"=> Finish exporting mindir file of {name} to {os.path.realpath(output_path)}."
-        f"The data shape (N, C, H, W) is {x.shape}."
-    )
-
-
 def robustscanner_resnet31_exporter(save_dir, name, net, data_shape, is_dynamic_shape):
     if is_dynamic_shape:
         x0 = ms.Tensor(shape=[1, 3, 48, None], dtype=ms.float32)
@@ -146,10 +131,6 @@ def export(model_name_or_config, data_shape, local_ckpt_path, save_dir, is_dynam
     logger.info(f"Set the AMP level of the model to be `{amp_level}`.")
 
     net.set_train(False)
-
-    if name == "abinet":
-        abinet_exporter(save_dir, name, net, data_shape, is_dynamic_shape)
-        return
 
     if name == "robustscanner_resnet31":
         robustscanner_resnet31_exporter(save_dir, name, net, data_shape, is_dynamic_shape)

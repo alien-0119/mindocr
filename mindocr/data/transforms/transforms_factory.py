@@ -1,3 +1,4 @@
+# flake8: noqa: F405
 """
 Create and run transformations from a config or predefined transformation pipeline
 """
@@ -7,7 +8,6 @@ from .det_east_transforms import *
 from .det_transforms import *
 from .general_transforms import *
 from .layoutlm_transforms import *
-from .rec_abinet_transforms import *
 from .rec_transforms import *
 from .svtr_transform import *
 from .table_transform import *
@@ -39,10 +39,6 @@ SUPPORTED_TRANSFORMS = {
     "VQAReTokenRelation": VQAReTokenRelation,
     "VQAReTokenChunk": VQAReTokenChunk,
     "TensorizeEntitiesRelations": TensorizeEntitiesRelations,
-    "ABINetTransforms": ABINetTransforms,
-    "ABINetRecAug": ABINetRecAug,
-    "ABINetEval": ABINetEval,
-    "ABINetEvalTransforms": ABINetEvalTransforms,
     "RecCTCLabelEncode": RecCTCLabelEncode,
     "RecAttnLabelEncode": RecAttnLabelEncode,
     "RecMasterLabelEncode": RecMasterLabelEncode,

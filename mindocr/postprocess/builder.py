@@ -1,4 +1,5 @@
-from . import (  # rec_abinet_postprocess,
+# flake8: noqa: F405
+from . import (
     cls_postprocess,
     det_db_postprocess,
     det_east_postprocess,
@@ -6,7 +7,6 @@ from . import (  # rec_abinet_postprocess,
     kie_re_postprocess,
     kie_ser_postprocess,
     layout_postprocess,
-    rec_abinet_postprocess,
     rec_postprocess,
     table_postprocess,
 )
@@ -17,7 +17,6 @@ from .det_pse_postprocess import *
 from .kie_re_postprocess import VQAReTokenLayoutLMPostProcess
 from .kie_ser_postprocess import VQASerTokenLayoutLMPostProcess
 from .layout_postprocess import *
-from .rec_abinet_postprocess import *
 from .rec_postprocess import *
 from .table_postprocess import *
 
@@ -34,7 +33,6 @@ SUPPORTED_POSTPROCESS = {
     "VisionLANPostProcess": VisionLANPostProcess,
     "SARLabelDecode": SARLabelDecode,
     "ClsPostprocess": ClsPostprocess,
-    "ABINetLabelDecode": ABINetLabelDecode,
     "VQASerTokenLayoutLMPostProcess": VQASerTokenLayoutLMPostProcess,
     "VQAReTokenLayoutLMPostProcess": VQAReTokenLayoutLMPostProcess,
     "YOLOv8Postprocess": YOLOv8Postprocess,
